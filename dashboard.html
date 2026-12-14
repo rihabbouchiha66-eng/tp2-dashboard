@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+</head>
+<body class="page">
+  <header class="entete">
+    <h1>Suivi des étudiants</h1>
+    <a class="bouton" href="login.html">Déconnexion</a>
+  </header>
+
+  <nav class="menu">
+    <a class="menu__lien" href="dashboard.html">Tableau de bord</a>
+    <a class="menu__lien" href="#graphiques">Graphiques</a>
+    <a class="menu__lien" href="#inscriptions">Inscriptions</a>
+  </nav>
+
+  <main class="contenu">
+    <section class="cartes">
+      <article class="carte">
+        <h2 class="carte__titre">Étudiants</h2>
+        <p class="carte__valeur">124</p>
+      </article>
+      <article class="carte">
+        <h2 class="carte__titre">Présence</h2>
+        <p class="carte__valeur">92 %</p>
+      </article>
+      <article class="carte">
+        <h2 class="carte__titre">Moyenne</h2>
+        <p class="carte__valeur">13,4</p>
+      </article>
+      <article class="carte">
+        <h2 class="carte__titre">TP rendus</h2>
+        <p class="carte__valeur">87 %</p>
+      </article>
+    </section>
+
+    <section class="graphiques" id="graphiques">
+      <div class="graphique"><canvas id="graph-inscriptions"></canvas></div>
+      <div class="graphique"><canvas id="graph-filieres"></canvas></div>
+    </section>
+
+    <table class="tableau" id="inscriptions">
+      <caption>5 dernières inscriptions</caption>
+      <thead>
+        <tr>
+          <th scope="col">Nom</th>
+          <th scope="col">Filière</th>
+          <th scope="col">Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Sara</td><td>Web</td><td>12/12</td></tr>
+        <tr><td>Youssef</td><td>Design</td><td>10/12</td></tr>
+        <tr><td>Imane</td><td>Data</td><td>08/12</td></tr>
+        <tr><td>Omar</td><td>Réseaux</td><td>05/12</td></tr>
+        <tr><td>Salma</td><td>Web</td><td>02/12</td></tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>
