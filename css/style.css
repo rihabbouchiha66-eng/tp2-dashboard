@@ -1,0 +1,197 @@
+:root {
+  --couleur-principale: #1d4ed8;
+  --couleur-fond: #f3f4f6;
+  --couleur-surface: #ffffff;
+  --couleur-texte: #1f2937;
+  --couleur-erreur: #b91c1c;
+  --espace: 1rem;
+  --rayon: 0.5rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  color: var(--couleur-texte);
+  background: var(--couleur-fond);
+}
+
+/* Formulaires */
+.auth {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: var(--espace);
+}
+
+.auth__carte {
+  width: 100%;
+  max-width: 25rem;
+  padding: var(--espace);
+  background: var(--couleur-surface);
+  border-radius: var(--rayon);
+}
+
+.formulaire {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.formulaire input {
+  padding: 0.6rem;
+  font: inherit;
+  border: 1px solid #9ca3af;
+  border-radius: var(--rayon);
+}
+
+[aria-invalid="true"] {
+  border-color: var(--couleur-erreur);
+}
+
+.erreur {
+  min-height: 1.2em;
+  color: var(--couleur-erreur);
+}
+
+.bouton {
+  padding: 0.6rem 1rem;
+  font: inherit;
+  color: #ffffff;
+  text-decoration: none;
+  background: var(--couleur-principale);
+  border: 1px solid #ffffff;
+  border-radius: var(--rayon);
+  cursor: pointer;
+}
+
+/* Dashboard : Grid pour la page */
+.page {
+  display: grid;
+  grid-template-areas:
+    "entete"
+    "menu"
+    "contenu";
+}
+
+/* Flexbox pour l'en-tête */
+.entete {
+  grid-area: entete;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espace);
+  padding: var(--espace);
+  color: #ffffff;
+  background: var(--couleur-principale);
+}
+
+.entete h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+/* Flexbox pour le menu */
+.menu {
+  grid-area: menu;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace);
+  padding: var(--espace);
+  background: var(--couleur-surface);
+}
+
+.menu__lien {
+  color: var(--couleur-principale);
+}
+
+.contenu {
+  grid-area: contenu;
+  display: grid;
+  gap: var(--espace);
+  padding: var(--espace);
+  min-width: 0;
+}
+
+/* Grid pour les cartes : une colonne par défaut */
+.cartes,
+.graphiques {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espace);
+}
+
+.carte,
+.graphique,
+.tableau {
+  background: var(--couleur-surface);
+  border-radius: var(--rayon);
+}
+
+.carte {
+  padding: var(--espace);
+}
+
+.carte__titre {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.carte__valeur {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.graphique {
+  position: relative;
+  height: 18rem;
+  min-width: 0;
+}
+
+.tableau {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tableau caption {
+  padding: var(--espace) 0;
+  font-weight: bold;
+  text-align: left;
+}
+
+.tableau th,
+.tableau td {
+  padding: 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid #d1d5db;
+}
+
+/* Tablette : cartes sur 2 colonnes, graphiques côte à côte */
+@media (min-width: 768px) {
+  .cartes,
+  .graphiques {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Ordinateur : menu en barre latérale, cartes sur 4 colonnes */
+@media (min-width: 1024px) {
+  .page {
+    grid-template-columns: 14rem 1fr;
+    grid-template-areas:
+      "entete entete"
+      "menu contenu";
+  }
+
+  .menu {
+    flex-direction: column;
+  }
+
+  .cartes {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
